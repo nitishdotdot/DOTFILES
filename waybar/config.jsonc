@@ -82,6 +82,7 @@
   },
   "clock": {
     // "timezone": "America/New_York",
+    "format": "{:%I:%M %p}", // 12-hour clock with AM/PM, e.g. 04:45 PM
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
     "format-alt": "{:%Y-%m-%d}",
   },
@@ -106,7 +107,7 @@
     "format-icons": ["", "", "", "", "", "", "", "", ""],
   },
   "battery": {
-    "interval": 1,
+    "interval": 30, // was 1 (checked every second); 30 is plenty and saves CPU
     "states": {
       // "good": 95,
       "warning": 30,
@@ -174,12 +175,16 @@
     "format": "⏻ ",
     "tooltip": false,
     "menu": "on-click",
-    "menu-file": "/usr/share/waybar/custom_modules/power_menu.xml", // Menu file in resources folder
+    // Your own menu file (the old /usr/share/... one does not exist on Arch)
+    "menu-file": "/home/nitish/.config/waybar/power_menu.xml",
+    // Each name here must match an id="..." in power_menu.xml
     "menu-actions": {
-      "shutdown": "shutdown",
-      "reboot": "reboot",
+      "lock": "hyprlock",
       "suspend": "systemctl suspend",
       "hibernate": "systemctl hibernate",
+      "reboot": "systemctl reboot",
+      "shutdown": "systemctl poweroff", // plain "shutdown" only schedules a shutdown in 1 minute
+      "logout": "hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'",
     },
   },
 }
