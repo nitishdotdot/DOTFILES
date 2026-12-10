@@ -108,6 +108,20 @@
   },
   "battery": {
     "interval": 30, // was 1 (checked every second); 30 is plenty and saves CPU
+   "events":{
+	   "on-charging-99":"DISPLAY=:0 python3 /home/nitish/.config/waybar/high_battery_message.py",
+	   "on-charging-100":"DISPLAY=:0 python3 /home/nitish/.config/waybar/high_battery_message.py",
+           "on-discharging-10":"DISPLAY=:0 python3 /home/nitish/.config/waybar/low_battery_message.pyi",
+	   "on-discharging-9":"DISPLAY=:0 python3 /home/nitish/.config/waybar/low_battery_message.py",
+	   "on-discharging-8":"DISPLAY=:0 python3 /home/nitish/.config/waybar/low_battery_message.py",
+	   "on-discharging-7":"DISPLAY=:0 python3 /home/nitish/.config/waybar/low_battery_message.py",
+	   "on-discharging-6":"DISPLAY=:0 python3 /home/nitish/.config/waybar/low_battery_message.py",
+	   "on-discharging-5":"DISPLAY=:0 python3 /home/nitish/.config/waybar/low_battery_message.py",
+	   "on-discharging-4":"DISPLAY=:0 python3 /home/nitish/.config/waybar/low_battery_message.py",
+	   "on-discharging-3":"DISPLAY=:0 python3 /home/nitish/.config/waybar/low_battery_message.py",
+	   "on-discharging-2":"DISPLAY=:0 python3 /home/nitish/.config/waybar/low_battery_message.py",
+	   "on-discharging-1":"DISPLAY=:0 python3 /home/nitish/.config/waybar/low_battery_message.py"	   
+   },
     "states": {
       // "good": 95,
       "warning": 30,

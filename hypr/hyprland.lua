@@ -51,7 +51,7 @@ local menu        = "hyprlauncher"
  hl.on("hyprland.start", function () 
 --   hl.exec_cmd(terminal)
 --   hl.exec_cmd("nm-applet")
-   hl.exec_cmd("waybar ")
+
 hl.exec_cmd("hyprpaper")
 end)
 
@@ -282,6 +282,8 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + N", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+hl.bind(mainMod .. " + D ",hl.dsp.exec_cmd"google-chrome-stable")
+hl.bind(mainMod .. " + T ",hl.dsp.exec_cmd"pkill -SIGUSR1 waybar")
 
 -- Screenshot of the whole output (monitor) with hyprshot
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("hyprshot -m output -o /home/nitish/Pictures/Screenshots"))
@@ -306,8 +308,8 @@ hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK
 hl.bind(mainMod .. " + U", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { repeating = true })
 
 -- Brightness (I = up, O = down)
-hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("brightnessctl set 10%+"), { repeating = true })
-hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("brightnessctl set 10%-"), { repeating = true })
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("brightnessctl set 22+"), { repeating = true })
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("brightnessctl set 1%-"), { repeating = true })
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
@@ -398,7 +400,13 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
-
+hl.window_rule({
+    name  = "battery-alerts",
+    match = { title = "^(lowbatterymessage|highbatterymessage)$" },
+    float = true,
+    fullscreen = true,
+    stay_focused = true,
+})
 -- scrcpy (Android screen mirror): keep it tiled, 30% width, full height
 hl.window_rule({
     name  = "scrcpy-tile",
