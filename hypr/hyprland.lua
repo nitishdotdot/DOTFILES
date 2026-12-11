@@ -283,7 +283,7 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + N", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + D ",hl.dsp.exec_cmd"google-chrome-stable")
-hl.bind(mainMod .. " + T ",hl.dsp.exec_cmd"pkill -SIGUSR1 waybar")
+hl.bind(mainMod .. " + T ",hl.dsp.exec_cmd"pgrep -x waybar >/dev/null && pkill -x waybar || waybar &")
 
 -- Screenshot of the whole output (monitor) with hyprshot
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("hyprshot -m output -o /home/nitish/Pictures/Screenshots"))
